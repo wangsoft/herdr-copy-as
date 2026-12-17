@@ -1,11 +1,13 @@
 # copy-as
 
+**English** | [中文](#中文说明)
+
 A mod for [Herdr](https://herdr.dev). Select any text in a terminal (an
 agent's answer, a list, a table, a log) and two small icons pop up where you
 released the mouse: **Copy as Markdown** and **Copy as HTML**. Paragraphs,
 headings, lists and quotes keep their structure, and tables that coding agents
 draw on screen come back as real tables, so you can paste them into a doc or a
-chat instead of taking a screenshot. 中文说明见下方。
+chat instead of taking a screenshot.
 
 ![copy-as](./preview.png)
 
@@ -120,6 +122,8 @@ MIT
 ---
 
 ## 中文说明
+
+[English](#copy-as) | **中文**
 
 在 Herdr 的终端里选中任意文字（agent 的回答、列表、表格、日志都可以），松开鼠标的位置会弹出两个小图标：
 **复制为 Markdown** 和 **复制为 HTML**（鼠标停在图标上会显示英文提示）。段落、标题、列表、引用都会保留结构，
