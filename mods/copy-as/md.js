@@ -159,7 +159,7 @@ export function selectedText(rows, start, end) {
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const TD = 'style="border:1px solid #999;padding:4px 8px"';
 
-// The Markdown toMarkdown() makes → HTML: tables, lists, headings, paragraphs.
+// The Markdown toMarkdown() makes → HTML: tables, lists, headings, quotes, paragraphs.
 export function toHtml(md) {
   const out = [];
   const lines = md.split("\n");
@@ -180,15 +180,22 @@ export function toHtml(md) {
     if (list) {
       const tag = list[1] === "-" ? "ul" : "ol";
       const items = [];
-      while (i < lines.length && /^(-|\d+\.) /.test(lines[i])) items.push(lines[i++].replace(/^(-|\d+\.) /, ""));
+      const same = tag === "ul" ? /^- / : /^\d+\. /; // a bullet list after a numbered one starts a new list
+      while (i < lines.length && same.test(lines[i])) items.push(lines[i++].replace(/^(-|\d+\.) /, ""));
       out.push(`<${tag}>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</${tag}>`);
+      continue;
+    }
+    if (/^> ?/.test(l)) {
+      const quote = [];
+      while (i < lines.length && /^> ?/.test(lines[i])) quote.push(esc(lines[i++].replace(/^> ?/, "")));
+      out.push(`<blockquote>${quote.join("<br>")}</blockquote>`);
       continue;
     }
     const h = l.match(/^(#{1,6}) (.*)/);
     if (h) { out.push(`<h${h[1].length}>${esc(h[2])}</h${h[1].length}>`); i++; continue; }
     if (!l.trim()) { i++; continue; }
     const para = [];
-    while (i < lines.length && lines[i].trim() && !/^(\| |- |\d+\. |#{1,6} )/.test(lines[i])) para.push(esc(lines[i++]));
+    while (i < lines.length && lines[i].trim() && !/^(\| |- |\d+\. |#{1,6} |>)/.test(lines[i])) para.push(esc(lines[i++]));
     if (!para.length) para.push(esc(lines[i++]));
     out.push(`<p>${para.join("<br>")}</p>`);
   }

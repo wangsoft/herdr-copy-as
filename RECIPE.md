@@ -1,8 +1,9 @@
 # copy-as
 
-Select text in a Herdr terminal and two icons pop up just past where the mouse
-was released: Copy as Markdown and Copy as HTML. Tables that coding agents draw
-with box characters or rules come back as real Markdown or HTML tables.
+Select any text in a Herdr terminal and two icons pop up just past where the
+mouse was released: Copy as Markdown and Copy as HTML. Paragraphs, headings,
+lists and quotes keep their structure, and tables that coding agents draw with
+box characters or rules come back as real Markdown or HTML tables.
 
 ![copy-as](preview.png)
 
@@ -62,8 +63,10 @@ with box characters or rules come back as real Markdown or HTML tables.
     spaces of indent, and the one-space indent before Pi's list items; turns
     `• ` bullets into `- `.
   - `toHtml(md)`: pipe tables → `<table>` with inline 1 px `#999` borders and
-    `4px 8px` padding (no `---` row), `-`/`1.` lists, `#` headings, paragraphs
-    with `<br>`; text HTML-escaped.
+    `4px 8px` padding (no `---` row); runs of `- ` lines → `<ul>` and of `1. `
+    lines → `<ol>` (a change of kind starts a new list); `#` headings; `>`
+    lines → `<blockquote>`; other lines → paragraphs with `<br>`; text
+    HTML-escaped.
 - Copy as Markdown: `cx.write_to_clipboard(md)`.
 - Copy as HTML: `exec("osascript", ["-l", "JavaScript", "<appHome>/mods/copy-as/pasteboard.jxa", html, md])`;
   the script clears the general pasteboard and sets `NSPasteboardTypeHTML` to

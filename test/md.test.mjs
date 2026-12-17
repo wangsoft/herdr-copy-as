@@ -55,4 +55,12 @@ assert.ok(html.includes("<p>intro &lt;x&gt;<br>line2</p>"));
 assert.ok(html.includes(">b|c</th>") && html.includes(">2</td></tr></table>") && !html.includes("---"));
 assert.ok(html.includes("<ul><li>one</li><li>two</li></ul>") && html.includes("<h1>T</h1>"));
 
+// Any selection, not only tables: paragraphs, numbered and bullet lists, headings, quotes.
+const mixed = toMarkdown(["• 结论如下：", "", "  ### 4. 方案", "", "  第一段说明，", "  继续一行。", "", "  1. 第一步", "  2. 第二步", "  • 要点 A", "", "  > 引用一句"]);
+assert.equal(mixed.md, "结论如下：\n\n### 4. 方案\n\n第一段说明，\n继续一行。\n\n1. 第一步\n2. 第二步\n- 要点 A\n\n> 引用一句");
+const mh = toHtml(mixed.md);
+assert.ok(mh.includes("<h3>4. 方案</h3>") && mh.includes("<p>第一段说明，<br>继续一行。</p>"));
+assert.ok(mh.includes("<ol><li>第一步</li><li>第二步</li></ol>\n<ul><li>要点 A</li></ul>"));
+assert.ok(mh.includes("<blockquote>引用一句</blockquote>"));
+
 console.log("all tests passed");
