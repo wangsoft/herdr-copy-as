@@ -1,0 +1,9 @@
+// osascript -l JavaScript pasteboard.jxa <html> <text>: puts both on the clipboard,
+// so rich editors paste the HTML and plain ones the text.
+ObjC.import("AppKit");
+function run(argv) {
+  const pb = $.NSPasteboard.generalPasteboard;
+  pb.clearContents;
+  pb.setStringForType($(argv[0]), $.NSPasteboardTypeHTML);
+  pb.setStringForType($(argv[1]), $.NSPasteboardTypeString);
+}

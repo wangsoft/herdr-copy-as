@@ -1,0 +1,6 @@
+{
+  "name": "herdr-copy-as",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node test/md.test.mjs" }
+}
