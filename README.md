@@ -90,6 +90,25 @@ To remove it, delete the block and the folder.
 - In programs that take the mouse, such as Claude Code, hold **Shift** while
   dragging. Without Shift, Herdr makes no selection there, so no icons appear.
 
+### Selections Herdr can't see (Claude Code fullscreen)
+
+With Claude Code's `"tui": "fullscreen"`, a plain drag is Claude Code's own
+selection: it scrolls across screens and copies the text on release, but Herdr
+never sees it. Shift-drag only covers one screen there. For long selections,
+drag normally, then run one of the mod's commands, which convert the clipboard
+in place:
+
+- `copy-as.markdown`: the clipboard's text, as Markdown.
+- `copy-as.html`: the same, as HTML with the Markdown as plain text.
+
+Bind them to keys in `keys.json`, for example
+`"global": { "ctrl-cmd-c": "copy-as.markdown" }`. Or add them to the terminal
+right-click menu: `herdr-app do mod.clone '{"name":"menu","as":"my-menu"}'`, add
+`["Copy as Markdown", "copy-as.markdown", {}]` and
+`["Copy as HTML", "copy-as.html", {}]` to its `pane` items, and set
+`"terminal_menu": "my-menu"` at your layout's root. Either way needs the
+watcher block in the layout.
+
 ## Limits
 
 - macOS only for **Copy as HTML**: it writes the clipboard with `osascript`
@@ -175,6 +194,14 @@ Herdr 的 `AGENTS.md` 写明了 agent 该怎么添加别人分享的 mod：先�
 
 - 在终端里拖选文字，松开鼠标。
 - Claude Code、Codex 这类会接管鼠标的程序，拖选时要按住 **Shift**，否则不会产生选区，也不会出现图标。
+- Claude Code 开了 `"tui": "fullscreen"` 时，不按 Shift 直接拖是 Claude Code 自己的选区：能跨屏滚动，松手就复制到剪贴板，但 Herdr 看不到；按 Shift 只能选当前一屏。要选长内容就直接拖，然后运行 mod 的命令，把剪贴板原地转换：
+  - `copy-as.markdown`：转成 Markdown。
+  - `copy-as.html`：转成 HTML，纯文本部分是 Markdown。
+
+  可以在 `keys.json` 里绑快捷键，例如 `"global": { "ctrl-cmd-c": "copy-as.markdown" }`；
+  也可以加进终端右键菜单：`herdr-app do mod.clone '{"name":"menu","as":"my-menu"}'`，在它的 `pane` 菜单项里加上
+  `["Copy as Markdown", "copy-as.markdown", {}]` 和 `["Copy as HTML", "copy-as.html", {}]`，再在布局根节点设置
+  `"terminal_menu": "my-menu"`。两种方式都需要布局里有那个监听块。
 
 **限制**
 

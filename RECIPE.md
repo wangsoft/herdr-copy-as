@@ -36,6 +36,10 @@ box characters or rules come back as real Markdown or HTML tables.
 - The popup doesn't take the keyboard, so ⌘C and typing still reach the
   terminal.
 - Programs that take the mouse (Claude Code) need Shift-drag to select.
+- Commands `copy-as.markdown` and `copy-as.html` (a key or a right-click menu
+  item runs them) convert the clipboard's text in place, with the same toasts.
+  They cover Claude Code's fullscreen mode, whose own plain-drag selection
+  scrolls across screens and copies on release but is invisible to Herdr.
 
 ## Built from
 
@@ -89,13 +93,19 @@ box characters or rules come back as real Markdown or HTML tables.
 - A popup that took the keyboard would break ⌘C in the terminal; use
   `kind: "window"`, not `"popup"`.
 - The watcher's block must be in the layout (0 px is enough) for
-  `on_window_mouse_up` to fire.
+  `on_window_mouse_up` to fire, and for `copy-as.<command>` to reach
+  `nextCommand()` (only the watcher listens, not the popup or a check).
+- In Claude Code fullscreen (`"tui": "fullscreen"`) Shift-drag selects one
+  screen only: there is no scrollback on the alternate screen. Read the
+  clipboard with `cx.read_from_clipboard()`; no program needed.
 
 ## Done when
 
 - `herdr-app check ~/.config/herdr-app/mods/copy-as` passes and
   `herdr-app status` shows no errors.
 - `node test/md.test.mjs` passes.
+- With a box table copied to the clipboard, `herdr-app do copy-as.markdown`
+  leaves `| … |` rows with a `| --- |` line on the clipboard.
 - Shift-dragging over a Claude Code table and releasing shows the two icons
   next to the pointer; Copy as Markdown puts `| … |` rows with a `| --- |`
   line on the clipboard and the selection disappears.
